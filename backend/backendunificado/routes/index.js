@@ -6,6 +6,7 @@ const tipousuarioRoutes = require("./tipousuario.routes");
 const cargousuarioRoutes = require("./cargousuario.routes");
 const sedeRoutes = require("./sede.routes");
 const usuarioRoutes = require("./usuario.routes");
+const autenticacionRoutes = require("./autenticacion.routes");
 
 const mountRoutes = (app) => {
   app.use("/generales/estadousuario", estadousuarioRoutes);
@@ -16,6 +17,7 @@ const mountRoutes = (app) => {
   app.use("/pilares/cargousuario", cargousuarioRoutes);
   app.use("/pilares/sede", sedeRoutes);
   app.use("/pilar/usuario", usuarioRoutes);
+  app.use("/pilar/auth", autenticacionRoutes);
 };
 
 module.exports = mountRoutes;
