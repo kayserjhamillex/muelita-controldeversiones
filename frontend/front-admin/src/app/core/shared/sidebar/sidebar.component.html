@@ -1,0 +1,517 @@
+<div class="sidenav-header">
+  <i (click)="removeclass()" class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-xl-none"
+    aria-hidden="true" id="iconSidenav"></i>
+  <a class="navbar-brand d-flex align-items-center m-0"
+  [routerLink]="['/dashboard/']">
+    <img class="navbar-brand-img" src="assets/img/logos/logo.png" alt="">
+    <span class="font-weight-bold ms-2">
+      XRM Imagen
+    </span>
+  </a>
+</div>
+<div class="collapse navbar-collapse px-3  w-auto h-auto" id="sidenav-collapse-main">
+  <ul class="navbar-nav">
+    @if (banderaglobal) {
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsGlobales" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsGlobales" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            Globales
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsGlobales">
+          <ul class="nav border-start ms-4">
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/global/global']"
+                >
+                <span class="sidenav-mini-icon"> G </span>
+                <span class="sidenav-normal"> Global </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/global/interno']"
+                >
+                <span class="sidenav-mini-icon"> I </span>
+                <span class="sidenav-normal"> Interno </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/empresa/visualizar']"
+                >
+                <span class="sidenav-mini-icon"> E </span>
+                <span class="sidenav-normal"> Empresa </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsPilares" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsPilares" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            Pilares
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsPilares">
+          <ul class="nav border-start ms-4">
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/generador']"
+                >
+                <span class="sidenav-mini-icon"> G </span>
+                <span class="sidenav-normal"> Generador </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/diagnostico/listado']"
+                >
+                <span class="sidenav-mini-icon"> D </span>
+                <span class="sidenav-normal"> Diagnostico </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/procedimiento/listado']"
+                >
+                <span class="sidenav-mini-icon"> P </span>
+                <span class="sidenav-normal"> Procedimientos </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/economia/proveedor/listado']"
+                >
+                <span class="sidenav-mini-icon"> P1 </span>
+                <span class="sidenav-normal"> Proveedores </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/iafa/listado']"
+                >
+                <span class="sidenav-mini-icon"> I </span>
+                <span class="sidenav-normal"> IAFA </span>
+              </a>
+            </li>
+            <li class="nav-item ">
+              <a class="nav-link text-white opacity-9 "
+                [routerLink]="['/dashboard/sede/listado']"
+                >
+                <span class="sidenav-mini-icon"> S </span>
+                <span class="sidenav-normal"> Sede </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white opacity-9"
+          [routerLink]="['/dashboard/usuario/listado']"
+          >
+          <span class="nav-link-text ms-2">
+            Usuario
+          </span>
+        </a>
+      </li>
+    }
+    @if (tipousuario === 4 || tipousuario === 5 || tipousuario === 6 || banderaglobal) {
+      <li class="nav-item">
+        <a class="nav-link text-white opacity-9"
+          [routerLink]="['/dashboard/paciente/listado']"
+          >
+          <span class="nav-link-text ms-2">
+            Paciente
+          </span>
+        </a>
+      </li>
+    }
+    @if (tipousuario === 4 || tipousuario === 5 || banderaglobal) {
+      <li class="nav-item">
+        <a class="nav-link text-white opacity-9"
+          [routerLink]="['/dashboard/agendamiento/agenda']"
+          >
+          <span class="nav-link-text ms-2">
+            Agendamiento
+          </span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white opacity-9"
+          [routerLink]="['/dashboard/agendamiento/cita']"
+          >
+          <span class="nav-link-text ms-2">
+            Citas
+          </span>
+        </a>
+      </li>
+    }
+    @if (tipousuario === 4 || tipousuario === 5 || tipousuario === 6 || tipousuario === 7 || banderaglobal) {
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsPatrimonio" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsPilares" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            Patrimonio
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsPatrimonio">
+          <ul class="nav border-start ms-4">
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/patrimonio/patrimonio/listado']">
+                <span class="nav-link-text ms-2">
+                  Patrimonio
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/patrimonio/movimiento/listado']">
+                <span class="nav-link-text ms-2">
+                  Movimiento
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/patrimonio/mypatrimonio/listado']">
+                <span class="nav-link-text ms-2">
+                  My Patrimonio
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+    }
+    @if (banderaglobal || tipousuario === 7 || tipousuario === 6 || tipousuario === 5) {
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsInventario" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsPilares" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            Inventario
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsInventario">
+          <ul class="nav border-start ms-4">
+            @if (banderaglobal || tipousuario === 7) {
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/inventario/almacen/listado']">
+                  <span class="nav-link-text ms-2">
+                    Almacen
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/inventario/insumo/listado']">
+                  <span class="nav-link-text ms-2">
+                    Insumo
+                  </span>
+                </a>
+              </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/inventario/inventario/listado']">
+                <span class="nav-link-text ms-2">
+                  Inventario
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/inventario/kardex/listado']">
+                <span class="nav-link-text ms-2">
+                  Kardex
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/inventario/suministro']">
+                <span class="nav-link-text ms-2">
+                  Peticiones
+                </span>
+              </a>
+            </li>
+            }
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/inventario/mysuministro']">
+                <span class="nav-link-text ms-2">
+                  My Peticion
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/inventario/myinventario/listado']">
+                <span class="nav-link-text ms-2">
+                  My Inventario
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/inventario/mykardex/listado']">
+                <span class="nav-link-text ms-2">
+                  My Kardex
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+    }
+    <!-- @if (tipousuario === 4 || tipousuario === 5 || tipousuario === 10 || banderaglobal) {
+      <li class="nav-item">
+        <a class="nav-link text-white opacity-9 font-weight-bolder"
+          [routerLink]="['/dashboard/incidencia/incidencia/listado']"
+          >
+          <span class="nav-link-text ms-2">
+            Incidencia
+          </span>
+        </a>
+      </li>
+    } -->
+    @if (tipousuario === 10 || banderaglobal) {
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsRRHH" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsPilares" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            RRHH
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsRRHH">
+          <ul class="nav border-start ms-4">
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/rrhh/documento/listado']"
+                >
+                <span class="nav-link-text ms-2">
+                  Documento
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/rrhh/evaluacion/listado']"
+                >
+                <span class="nav-link-text ms-2">
+                  Evaluacion
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/rrhh/historial/listado']"
+                >
+                <span class="nav-link-text ms-2">
+                  Historial
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/rrhh/pago/listado']"
+                >
+                <span class="nav-link-text ms-2">
+                  Pago
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+    }
+    @if (tipousuario === 4 || tipousuario === 10 || tipousuario === 11 || banderaglobal) {
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsEconomia" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsPilares" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            Economia
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsEconomia">
+          <ul class="nav border-start ms-4">
+            @if (banderaglobal) {
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/economia/catalogo/listado']">
+                  <span class="nav-link-text ms-2">
+                    Catalogo
+                  </span>
+                </a>
+              </li>
+            }
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/economia/tarifario/listado']">
+                <span class="nav-link-text ms-2">
+                  Tarifario
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/economia/egreso/listado']">
+                <span class="nav-link-text ms-2">
+                  Egreso
+                </span>
+              </a>
+            </li>
+            @if (banderaglobal) {
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/economia/egreso/liquidacion']">
+                  <span class="nav-link-text ms-2">
+                    Liquidacion
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/economia/egreso/radiografia/listado']">
+                  <span class="nav-link-text ms-2">
+                    Egreso Radiografia
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/economia/egreso/laboratorio/listado']">
+                  <span class="nav-link-text ms-2">
+                    Egreso Laboratorio
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/economia/egreso/material/listado']">
+                  <span class="nav-link-text ms-2">
+                    Egreso Insumo
+                  </span>
+                </a>
+              </li>
+            }
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/economia/ingreso/ingreso/listado']">
+                <span class="nav-link-text ms-2">
+                  Ingresos
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/economia/ingreso/facturacion/listado']">
+                <span class="nav-link-text ms-2">
+                  Facturacion
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/economia/historialpago/listado']">
+                <span class="nav-link-text ms-2">
+                  Pagos Pendientes
+                </span>
+              </a>
+            </li>
+            <!-- <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/economia/presupuesto']">
+                <span class="nav-link-text ms-2">
+                  Presupuesto
+                </span>
+              </a>
+            </li> -->
+          </ul>
+        </div>
+      </li>
+    }
+    @if (tipousuario === 4 || tipousuario === 5 || tipousuario === 10 || banderaglobal) {
+      <li class="nav-item">
+        <a data-bs-toggle="collapse" href="#componentsReportes" class="nav-link text-white opacity-9 font-weight-bolder"
+          aria-controls="componentsPilares" role="button" aria-expanded="false">
+          <span class="nav-link-text ms-2">
+            Reportes
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </a>
+        <div class="collapse " id="componentsReportes">
+          <ul class="nav border-start ms-4">
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/report/reporte1']">
+                <span class="nav-link-text ms-2">
+                  Cons. Odontologo
+                </span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white opacity-9"
+                [routerLink]="['/dashboard/report/reporte2']">
+                <span class="nav-link-text ms-2">
+                  Cons. Dia
+                </span>
+              </a>
+            </li>
+            @if (banderaglobal) {
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/report/reporte3']">
+                  <span class="nav-link-text ms-2">
+                    Cons. Ingreso
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/report/reporte4']">
+                  <span class="nav-link-text ms-2">
+                    Cons. Egreso
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/report/reporte5']">
+                  <span class="nav-link-text ms-2">
+                    Int. Paciente
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/report/reporte6']">
+                  <span class="nav-link-text ms-2">
+                    Int. Agendamiento
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white opacity-9"
+                  [routerLink]="['/dashboard/report/reporte7']">
+                  <span class="nav-link-text ms-2">
+                    Indentificador
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,56 @@
+<div class="pb-0 card-header text-start">
+  <h4 class="font-weight-bolder text-primary text-gradient">
+    Iniciar Sesión
+  </h4>
+  <p class="mb-0">
+    Introduce tu (email o celular) y contraseña para iniciar sesión
+  </p>
+</div>
+<div class="card-body">
+  <form role="form" #loginform="ngForm" autocomplete="off">
+    <div class="mb-3">
+      <label for="email" class="text-primary">
+        <i class="fa-solid fa-user"></i>
+        Nr Documento, Correo o Celular
+      </label>
+      <input type="text" class="form-control"
+      name="usuario" required [(ngModel)]="parametro.usuario" autofocus
+        tabindex="1" placeholder="su nro documento, correo o celular" aria-label="Email">
+    </div>
+    <div class="mb-3">
+      <label for="password" class="text-primary">
+        <i class="fa-solid fa-lock"></i>
+        Contraseña
+      </label>
+      <input type="password" class="form-control"
+      name="contra" required [(ngModel)]="parametro.contra" tabindex="2"
+        placeholder="su contraseña" aria-label="Password">
+    </div>
+    <div class="text-center">
+      <button type="button" (click)="logindocumento()"
+      class="mt-4 mb-0 btn btn-lg btn-primary w-100"
+        [disabled]="loginform.form.invalid" tabindex="4">
+        Ingresar con Nro Doc.
+      </button>
+      <button type="button" (click)="logincorreo()"
+      class="mt-4 mb-0 btn btn-lg btn-primary w-100"
+        [disabled]="loginform.form.invalid" tabindex="3">
+        Ingresar con Correo
+      </button>
+      <br>
+      <button type="button" (click)="logincelular()"
+      class="mt-4 mb-0 btn btn-lg btn-primary w-100"
+        [disabled]="loginform.form.invalid" tabindex="4">
+        Ingresar con Celular
+      </button>
+    </div>
+  </form>
+</div>
+<div class="px-1 pt-0 text-center card-footer px-lg-2">
+  <p class="mx-auto mb-4 text-sm">
+    <a [routerLink]="['/auth/recover']"
+    class="text-primary  font-weight-bold">
+      Recuperar Cuenta?
+    </a>
+  </p>
+</div>

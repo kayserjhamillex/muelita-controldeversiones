@@ -1,0 +1,105 @@
+<div class="container justify-content-center">
+  <div class="row justify-content-center">
+    <div class="col-12 p-2">
+      <div class="card bg-gradient-default shadow-lg border-radius-xl overflow-hidden position-relative mt-n4">
+        <div class="card-header p-0 mx-3 mt-3 position-relative z-index-1">
+          <div class="d-sm-flex align-items-center">
+            <div>
+              <h3 class="font-weight-semibold text-primary mb-0">
+                Pantalla Principal
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <!-- <div class="col-12 col-lg-7 p-3">
+              <h4 class="text-primary">
+                Estadisticas Generales
+              </h4>
+            </div> -->
+            <div class="col-12 col-lg-10 p-3">
+              <h4 class="text-primary">
+                Cumpleaños Pacientes
+              </h4>
+              @if (bandera) {
+                <button type="button" (click)="sendMensaje()" tabindex="4"
+                  class="btn btn-sm btn-primary me-2">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  Enviar Mensaje a los Pacientes
+                </button>
+                <br>
+                <div class="table-responsive p-0">
+                  <table class="table align-items-center justify-content-center mb-0">
+                    <thead class="bg-gray-100">
+                      <tr>
+                        <th class="text-primary text-xs font-weight-semibold ">
+                          Nombres
+                        </th>
+                        <th class="text-primary text-xs font-weight-semibold ">
+                          Correo
+                        </th>
+                        <th class="text-primary text-xs font-weight-semibold ">
+                          Celular
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (item of datosfiltrados; track $index) {
+                        <tr>
+                          <td>
+                            <div class="d-flex px-2">
+                              @if (item.Correo !== '') {
+                                <h6 class="mb-0 text-sm text-primary">
+                                  {{item.NombreCompleto}}
+                                </h6>
+                              } @else {
+                                <h6 class="mb-0 text-sm text-warning">
+                                  {{item.NombreCompleto}}
+                                </h6>
+                              }
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex px-2">
+                              @if (item.Correo !== '') {
+                                <h6 class="mb-0 text-sm text-primary">
+                                  {{item.Correo}}
+                                </h6>
+                              } @else {
+                                <h6 class="mb-0 text-sm text-warning">
+                                  No Registrado
+                                </h6>
+                              }
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex px-2">
+                              @if (item.Celular !== '') {
+                                <h6 class="mb-0 text-sm text-primary">
+                                  {{item.Celular}}
+                                </h6>
+                              } @else {
+                                <h6 class="mb-0 text-sm text-warning">
+                                  No Registrado
+                                </h6>
+                              }
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              } @else {
+                <h5 class="text-info">
+                  No hay pacientes con cumpleaños el dia de hoy.
+                </h5>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

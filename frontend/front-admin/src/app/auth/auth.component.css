@@ -1,0 +1,7 @@
+.fondito {
+  background-image: url('../../../public/img/fondodelado.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100vh;
+}

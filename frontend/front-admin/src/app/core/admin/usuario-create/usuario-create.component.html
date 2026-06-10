@@ -1,0 +1,267 @@
+<div class="container justify-content-center">
+  <div class="row justify-content-center">
+    <div class="col-10 p-2">
+      <div class="card bg-gradient-default shadow-lg border-radius-xl overflow-hidden position-relative mt-n4 mx-3">
+        <div class="card-header p-0 mx-3 mt-3 position-relative z-index-1">
+          <div class="d-sm-flex align-items-center">
+            <div>
+              <h3 class="font-weight-semibold text-primary mb-0">
+                Agregar usuario
+              </h3>
+            </div>
+            <div class="ms-auto d-flex">
+              <button type="button" (click)="goExit()"
+              class="btn btn-sm btn-white text-primary me-2">
+              <i class="fa-solid fa-circle-xmark"></i>
+                Atras
+              </button>
+            </div>
+          </div>
+         </div>
+        <div class="card-body">
+          <form #agregarusuarioform="ngForm" autocomplete="off" role="form text-left" >
+            <div class="row justify-content-center">
+              <div class="col-12 col-lg-6 p-2">
+                <label class="text-primary">
+                  Nombre
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="1" autofocus
+                  name="Nombre" required [(ngModel)]="usuario.Nombre"
+                  placeholder="Nombre del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-lg-6 p-2">
+                <label class="text-primary">
+                  Apellido
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="2"
+                  name="Apellido" required [(ngModel)]="usuario.Apellido"
+                  placeholder="Apellido del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Tipo Documento
+                </label>
+                <div class="input-group mb-3">
+                  <select (change)='onOptionsSelectedTipoDoc($event)'
+                    id="select-type-basic" class="form-control"
+                    [(ngModel)]="usuario.TipoDocumentoId" name="TipoDocumentoId"
+                    required tabindex="3">
+                    <option class="text-primary" selected value="0">
+                      Seleccionar Tipo Documento
+                    </option>
+                    @for (obj of tiposdocumento; track $index) {
+                    <option class="text-primary" [value]="obj.id">
+                      {{obj.Nombre}}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Documento
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="4"
+                  name="Documento" required [(ngModel)]="usuario.Documento"
+                  [minlength]="minimo" [maxlength]="maximo"
+                  onKeypress="if (event.keyCode < 45 || event.keyCode > 57) event.returnValue = false;"
+                  placeholder="Documento del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Celular
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="5" minlength="9" maxlength="9"
+                  name="Celular" required [(ngModel)]="usuario.Celular"
+                  onKeypress="if (event.keyCode < 45 || event.keyCode > 57) event.returnValue = false;"
+                  placeholder="Celular del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Correo
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="6"
+                  name="Correo" required [(ngModel)]="usuario.Correo"
+                  ng-pattern=" ^[a-z]+[a-z0-9._-]+@[a-z]+\.[a-z.]{2,5}$"
+                  placeholder="Correo del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Tipo Usuario
+                </label>
+                <div class="input-group mb-3">
+                  <select (change)='onOptionsSelectedTipo($event)'
+                    id="select-type-basic" class="form-control"
+                    [(ngModel)]="usuario.TipoUsuarioId" name="TipoUsuarioId"
+                    required tabindex="7">
+                    <option class="text-primary" selected value="0">
+                      Seleccionar Tipo Usuario
+                    </option>
+                    @for (obj of tiposusuario; track $index) {
+                    <option class="text-primary" [value]="obj.id">
+                      {{obj.Nombre}}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Nro Colegiatura
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="8"
+                  name="Colegiatura" [(ngModel)]="usuario.Colegiatura"
+                  onKeypress="if (event.keyCode < 45 || event.keyCode > 57) event.returnValue = false;"
+                  placeholder="Colegiatura del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Codigo Especialista
+                </label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" tabindex="9"
+                  name="CodigoEspecialista" [(ngModel)]="usuario.CodigoEspecialista"
+                  onKeypress="if (event.keyCode < 45 || event.keyCode > 57) event.returnValue = false;"
+                  placeholder="Codigo Especialista del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-lg-3 p-2">
+                <label class="text-primary">
+                  Genero
+                </label>
+                <div class="input-group mb-3">
+                  <select (change)='onOptionsSelectedGenero($event)'
+                    id="select-type-basic" class="form-control"
+                    [(ngModel)]="usuario.GeneroId" name="GeneroId"
+                    required tabindex="10">
+                    <option class="text-primary" selected value="0">
+                      Seleccionar Genero
+                    </option>
+                    @for (obj of generos; track $index) {
+                    <option class="text-primary" [value]="obj.id">
+                      {{obj.Nombre}}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4 p-2">
+                <label class="text-primary">
+                  Sede
+                </label>
+                <div class="input-group mb-3">
+                  <select (change)='onOptionsSelectedSede($event)'
+                    id="select-type-basic" class="form-control"
+                    [(ngModel)]="usuario.SedeId" name="SedeId"
+                    required tabindex="11">
+                    <option class="text-primary" selected value="0">
+                      Seleccionar Sede
+                    </option>
+                    @for (obj of sedes; track $index) {
+                    <option class="text-primary" [value]="obj.id">
+                      {{obj.Nombre}}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-2 p-2">
+                <label class="text-primary">
+                  FechaNacimiento
+                </label>
+                <div class="input-group mb-3">
+                  <input type="date" class="form-control" tabindex="12"
+                  name="FechaNacimiento" required [(ngModel)]="usuario.FechaNacimiento"
+                  placeholder="Fecha Nacimiento del usuario">
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3 p-2">
+                <label class="text-primary">
+                  Vinculacion Laboral
+                </label>
+                <div class="input-group mb-3">
+                  <select (change)='onOptionsSelectedVinculacion($event)'
+                    id="select-type-basic" class="form-control"
+                    [(ngModel)]="usuario.VinculacionId" name="VinculacionId"
+                    required tabindex="13">
+                    <option class="text-primary" selected value="0">
+                      Seleccionar Vinculacion
+                    </option>
+                    @for (obj of vinculaciones; track $index) {
+                    <option class="text-primary" [value]="obj.id">
+                      {{obj.Nombre}}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="col-12 col-lg-3 p-2">
+                <label class="text-primary">
+                  Contrasenia
+                </label>
+                <div class="input-group mb-3">
+                  <input type="password" class="form-control" tabindex="14"
+                  name="Contrasenia" required [(ngModel)]="usuario.Contrasenia"
+                  placeholder="Contrasenia del usuario">
+                </div>
+              </div>
+              <div class="col-12 p-2">
+                <div class="row">
+                  <div class="col-12 col-lg-6 p-2">
+                    <div class="jxcontainer">
+                      <div class="jxfolder">
+                        <div class="jxfront-side">
+                          <div class="jxtip"></div>
+                          <div class="jxcover"></div>
+                        </div>
+                        <div class="jxback-side cover"></div>
+                      </div>
+                      <label class="jxcustom-file-upload">
+                        <input class="title" type="file" tabindex="15"
+                        (change)="onImageSelected($event)"
+                        accept="image/jpeg,image/png,image/jpg" />
+                        Elegir Archivo
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-12 col-lg-6 p-2">
+                    <button type="button" (click)="uploadImage()" tabindex="16"
+                      class="btn btn-round btn-primary btn-lg w-100 mt-4 mb-0">
+                        Subir al Servidor
+                    </button>
+                    <br>
+                    <br>
+                    <input type="text" class="form-control"
+                    name="Foto" readonly [(ngModel)]="usuario.Foto"
+                    placeholder="Foto del usuario">
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 p-2">
+                <div class="text-center">
+                  <button type="button" (click)="saveUsuario()"
+                  [disabled]="agregarusuarioform.form.invalid" tabindex="17"
+                  class="btn btn-round bg-gradient-primary btn-lg w-100 mt-4 mb-0">
+                    Crear
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
