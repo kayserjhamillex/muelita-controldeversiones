@@ -1,0 +1,57 @@
+<div class="pb-0 card-header text-start">
+  <h4 class="font-weight-bolder text-primary text-gradient">
+    Recuperar Contraseña
+  </h4>
+  <p class="mb-0">
+    Recibirás un correo electrónico en un máximo de 60 segundos.
+  </p>
+  <!-- <p class="mb-0">
+    Recibirás un correo electrónico o mensaje de whatsapp en un máximo de 60 segundos.
+  </p> -->
+</div>
+<div class="card-body">
+  <form role="form" #recoverform="ngForm" autocomplete="off">
+    <div class="mb-3">
+      <label for="email" class="text-primary">
+        <i class="fa-solid fa-user"></i>
+        Correo
+      </label>
+      <input type="text" class="form-control" name="dato"
+      required [(ngModel)]="dato" autofocus tabindex="1"
+      placeholder="su correo"
+      aria-label="su correo">
+    </div>
+    <div class="mb-3">
+      <label for="email" class="text-primary">
+        <i class="fa-solid fa-user"></i>
+        Correo o Celular
+      </label>
+      <input type="text" class="form-control" name="dato"
+      required [(ngModel)]="dato" autofocus tabindex="1"
+      placeholder="su correo o celular"
+      aria-label="su correo o celular">
+    </div>
+    <div class="text-center">
+      <button type="button" (click)="enviarcorreo(dato)"
+      [disabled]="recoverform.form.invalid" tabindex="2"
+       class="mb-0 btn btn-lg w-100 btn-primary">
+       Enviar por Correo
+      </button>
+      <!-- <br>
+      <br>
+      <button type="button"
+      (click)="enviarmensaje(dato)"
+      [disabled]="recoverform.form.invalid" tabindex="3"
+        class="mb-0 btn btn-lg w-100 btn-primary">
+        Enviar por Celular
+      </button> -->
+    </div>
+  </form>
+</div>
+<div class="px-1 pt-0 text-center card-footer px-lg-2">
+  <p class="mx-auto mb-4 text-sm">
+    <a [routerLink]="['/auth/login']" class="text-primary  font-weight-bold">
+      Iniciar Sesion
+    </a>
+  </p>
+</div>
