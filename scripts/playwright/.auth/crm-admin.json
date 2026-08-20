@@ -1,0 +1,14 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:3201",
+      "localStorage": [
+        {
+          "name": "crm_token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhbmliYWxqaGFtaWxAZ21haWwuY29tIiwibm9tYnJlIjoiQW5pYmFsIEpoYW1pbCBIdWFtYW4gVmVyYXN0ZWluIiwicm9sIjoiaW5nZW5pZXJvIiwidGlwb1VzdWFyaW9JZCI6Miwic2VkZUlkIjoxLCJ0b2tlblVuaWZpY2FkbyI6ImV5SmhiR2NpT2lKSVV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUpwWkNJNk1Td2lZMjl5Y21Wdklqb2lZVzVwWW1Gc2FtaGhiV2xzUUdkdFlXbHNMbU52YlNJc0luUnBjRzlWYzNWaGNtbHZTV1FpT2pJc0ltbGhkQ0k2TVRjNE1ETTNORFV5TWl3aVpYaHdJam94Tnpnd09UYzVNekl5ZlEuamlQaGRSdVVWaER0VmtvWE8yRzU1OGo1VGxRbDNQMjdVTlVWSlYyNnhSOCIsImlhdCI6MTc4MDM3NDUyMiwiZXhwIjoxNzgwOTc5MzIyfQ.GpHDtSEILuTshAQT2jU3rTVwL2TuVVjWShh0JmLqgsM"
+        }
+      ]
+    }
+  ]
+}
